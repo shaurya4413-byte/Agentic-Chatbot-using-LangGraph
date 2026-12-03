@@ -138,18 +138,6 @@ def calculator(expression: str) -> str:
 
 
 @tool
-def get_stock_price(symbol: str) -> dict:
-    """
-    Fetch latest stock price for a given symbol (e.g. 'AAPL', 'TSLA') 
-    using Alpha Vantage with API key in the URL.
-    """
-    url = f"https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey=9MZO2JUBR7IFNTOI"
-    r = requests.get(url)
-    return r.json()
-
-
-
-@tool
 def purchase_stock(symbol: str, quantity: int) -> dict:
     """
     Simulate purchasing a given quantity of a stock symbol.
@@ -303,7 +291,7 @@ def get_current_weather(location: str) -> str:
 
 
 # Make tool list
-tools = [search_tool,calculator, get_stock_price,get_current_weather, rag_tool, purchase_stock]
+tools = [search_tool,calculator,get_current_weather, rag_tool, purchase_stock]
 
 # Make the LLM tool-aware
 llm_with_tools = llm.bind_tools(tools)
